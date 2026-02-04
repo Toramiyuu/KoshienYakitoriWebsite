@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koshien Yakitori Bar 甲子園 | Georgetown, Penang</title>
+    <meta name="description" content="Hidden Japanese yakitori bar in Georgetown, Penang. Authentic charcoal-grilled skewers, sake, and izakaya atmosphere. Walk-ins only.">
+    <meta property="og:title" content="Koshien Yakitori Bar 甲子園">
+    <meta property="og:description" content="Hidden Japanese yakitori bar in Georgetown. Charcoal from Japan. 20+ skewers. Find us on Lebuh Noordin.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_MY">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "name": "Koshien Yakitori Bar 甲子園",
+        "servesCuisine": "Japanese",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "70-1, Lebuh Noordin",
+            "addressLocality": "George Town",
+            "postalCode": "10300",
+            "addressRegion": "Penang",
+            "addressCountry": "MY"
+        },
+        "telephone": "+60108234672",
+        "openingHours": "Tu-Su 17:00-00:00",
+        "priceRange": "$$"
+    }
+    </script>
+
+    <style>
+        :root {
+            /* Base */
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #242424;
+            --bg-paper: #f5f0e8;
+
+            /* Text */
+            --text-primary: #f5f0e8;
+            --text-secondary: #a39e93;
+            --text-dark: #1a1a1a;
+
+            /* Accents */
+            --accent-lantern: #d4763a;
+            --accent-red: #8b2323;
+            --accent-gold: #c9a959;
+
+            /* Utility */
+            --border-subtle: #333333;
+
+            /* Typography */
+            --font-heading: 'Noto Serif JP', serif;
+            --font-body: 'Noto Sans JP', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            font-weight: 300;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Noise texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.03;
+            z-index: 1000;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: opacity 0.3s ease;
+        }
+
+        a:hover {
+            opacity: 0.7;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            filter: sepia(5%) saturate(1.1);
+        }
+
+        /* Animation classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-in-delay-1 { transition-delay: 0.1s; }
+        .fade-in-delay-2 { transition-delay: 0.2s; }
+        .fade-in-delay-3 { transition-delay: 0.3s; }
+        .fade-in-delay-4 { transition-delay: 0.4s; }
+
+        /* ========================================
+           SECTION 1: THE DOOR (Landing)
+        ======================================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            padding: 2rem;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-kanji {
+            font-family: var(--font-heading);
+            font-size: clamp(4rem, 15vw, 10rem);
+            font-weight: 400;
+            letter-spacing: 0.3em;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-body);
+            font-size: clamp(0.75rem, 2vw, 0.9rem);
+            font-weight: 400;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+        }
+
+        .hero-location {
+            font-family: var(--font-body);
+            font-size: clamp(0.65rem, 1.5vw, 0.75rem);
+            font-weight: 300;
+            letter-spacing: 0.2em;
+            color: var(--text-secondary);
+            opacity: 0.7;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .scroll-indicator span {
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            opacity: 0.5;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--text-secondary), transparent);
+            opacity: 0.4;
+        }
+
+        /* ========================================
+           SECTION 2: THE DISCOVERY (Staircase)
+        ======================================== */
+        .discovery {
+            padding: 8rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .discovery-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        @media (min-width: 900px) {
+            .discovery-grid {
+                grid-template-columns: 1fr 1.2fr;
+                gap: 6rem;
+            }
+        }
+
+        .discovery-text {
+            max-width: 480px;
+        }
+
+        .discovery-text p {
+            font-family: var(--font-heading);
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 400;
+            line-height: 1.6;
+            color: var(--text-primary);
+        }
+
+        .discovery-text p span {
+            color: var(--accent-lantern);
+        }
+
+        .discovery-image {
+            position: relative;
+        }
+
+        .discovery-image img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+        }
+
+        .discovery-image-caption {
+            position: absolute;
+            bottom: 1.5rem;
+            right: -1rem;
+            writing-mode: vertical-rl;
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            color: var(--text-secondary);
+            opacity: 0.6;
+        }
+
+        @media (min-width: 900px) {
+            .discovery-image-caption {
+                right: -2rem;
+            }
+        }
+
+        /* ========================================
+           SECTION 3: THE GRILL (Experience)
+        ======================================== */
+        .grill {
+            position: relative;
+            min-height: 90vh;
+            display: flex;
+            align-items: flex-end;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .grill-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .grill-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .grill-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(to top, rgba(26, 26, 26, 0.95), transparent);
+        }
+
+        .grill-content {
+            position: relative;
+            z-index: 1;
+            padding: 4rem 2rem;
+            max-width: 600px;
+        }
+
+        @media (min-width: 768px) {
+            .grill-content {
+                padding: 6rem 4rem;
+            }
+        }
+
+        .grill-text {
+            font-family: var(--font-heading);
+            font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+            font-weight: 400;
+            line-height: 1.8;
+            color: var(--text-primary);
+        }
+
+        .grill-text span {
+            color: var(--accent-gold);
+        }
+
+        /* ========================================
+           SECTION 4: THE MENU (Paper Menu)
+        ======================================== */
+        .menu {
+            background-color: var(--bg-paper);
+            color: var(--text-dark);
+            padding: 6rem 2rem;
+            position: relative;
+        }
+
+        /* Subtle paper texture */
+        .menu::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.03;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoise)'/%3E%3C/svg%3E");
+        }
+
+        .menu-container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .menu-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .menu-header-kanji {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 400;
+            letter-spacing: 0.2em;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-header-english {
+            font-size: 0.75rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+        }
+
+        .menu-section {
+            margin-bottom: 4rem;
+        }
+
+        .menu-section-header {
+            display: flex;
+            align-items: baseline;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid rgba(26, 26, 26, 0.15);
+        }
+
+        .menu-section-kanji {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 500;
+        }
+
+        .menu-section-english {
+            font-size: 0.7rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+        }
+
+        .menu-items {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 1rem;
+        }
+
+        .menu-item-name {
+            font-weight: 400;
+            font-size: 0.95rem;
+        }
+
+        .menu-item-desc {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-left: 0.5rem;
+        }
+
+        .menu-item-dots {
+            flex: 1;
+            border-bottom: 1px dotted rgba(26, 26, 26, 0.2);
+            margin: 0 0.5rem;
+            min-width: 2rem;
+        }
+
+        .menu-item-price {
+            font-size: 0.9rem;
+            font-weight: 400;
+            white-space: nowrap;
+        }
+
+        .menu-note {
+            text-align: center;
+            margin-top: 4rem;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        /* ========================================
+           SECTION 5: ATMOSPHERE GALLERY
+        ======================================== */
+        .gallery {
+            padding: 8rem 0;
+            background-color: var(--bg-secondary);
+        }
+
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 5rem;
+            padding: 0 2rem;
+        }
+
+        .gallery-header-kanji {
+            font-family: var(--font-heading);
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            font-weight: 400;
+            letter-spacing: 0.2em;
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-header-english {
+            font-size: 0.7rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+        }
+
+        .gallery-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+
+        .gallery-item {
+            padding: 0 2rem;
+        }
+
+        .gallery-item.full {
+            padding: 0;
+        }
+
+        .gallery-item.offset-left {
+            padding-right: 15%;
+        }
+
+        .gallery-item.offset-right {
+            padding-left: 15%;
+        }
+
+        @media (min-width: 768px) {
+            .gallery-stack {
+                gap: 5rem;
+            }
+
+            .gallery-item {
+                padding: 0 10%;
+            }
+
+            .gallery-item.full {
+                padding: 0 5%;
+            }
+
+            .gallery-item.offset-left {
+                padding-left: 5%;
+                padding-right: 25%;
+            }
+
+            .gallery-item.offset-right {
+                padding-left: 25%;
+                padding-right: 5%;
+            }
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+        }
+
+        /* ========================================
+           SECTION 6: VISIT (The Practical)
+        ======================================== */
+        .visit {
+            padding: 8rem 2rem;
+            background-color: var(--bg-primary);
+        }
+
+        .visit-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 4rem;
+        }
+
+        @media (min-width: 900px) {
+            .visit-container {
+                grid-template-columns: 1fr 1fr;
+                gap: 6rem;
+            }
+        }
+
+        .visit-info {
+            max-width: 400px;
+        }
+
+        .visit-header {
+            font-family: var(--font-heading);
+            font-size: 0.8rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .visit-address {
+            margin-bottom: 2.5rem;
+        }
+
+        .visit-address a {
+            display: block;
+            font-family: var(--font-heading);
+            font-size: clamp(1.1rem, 2vw, 1.3rem);
+            line-height: 1.8;
+            font-weight: 400;
+        }
+
+        .visit-hours {
+            margin-bottom: 2.5rem;
+        }
+
+        .visit-hours p {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+
+        .visit-hours .closed {
+            color: var(--accent-red);
+        }
+
+        .visit-phone {
+            margin-bottom: 2.5rem;
+        }
+
+        .visit-phone a {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+        }
+
+        .visit-note {
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .visit-note p {
+            font-family: var(--font-heading);
+            font-size: 1rem;
+            font-style: italic;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .visit-note p span {
+            color: var(--accent-lantern);
+        }
+
+        .visit-map {
+            position: relative;
+            background-color: var(--bg-secondary);
+            min-height: 350px;
+        }
+
+        .visit-map iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 350px;
+            border: none;
+            filter: grayscale(100%) invert(92%) contrast(90%);
+        }
+
+        /* ========================================
+           FOOTER (The Exit)
+        ======================================== */
+        .footer {
+            padding: 6rem 2rem;
+            text-align: center;
+            background-color: var(--bg-primary);
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .footer-kanji {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 400;
+            letter-spacing: 0.2em;
+            margin-bottom: 2rem;
+        }
+
+        .footer-instagram {
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .footer-instagram a {
+            color: var(--text-primary);
+        }
+
+        .footer-address {
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+        }
+
+        .footer-copyright {
+            font-size: 0.65rem;
+            letter-spacing: 0.1em;
+            color: var(--text-secondary);
+            opacity: 0.5;
+        }
+
+        /* ========================================
+           VERTICAL JAPANESE TEXT DECORATION
+        ======================================== */
+        .vertical-text {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+
+        .decorative-vertical {
+            position: fixed;
+            right: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            writing-mode: vertical-rl;
+            font-family: var(--font-heading);
+            font-size: 0.7rem;
+            letter-spacing: 0.3em;
+            color: var(--text-secondary);
+            opacity: 0.15;
+            z-index: 10;
+            display: none;
+        }
+
+        @media (min-width: 1200px) {
+            .decorative-vertical {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Decorative vertical text -->
+    <div class="decorative-vertical">焼き鳥 · YAKITORI · 炭火焼</div>
+
+    <!-- ========================================
+         SECTION 1: THE DOOR (Landing)
+    ======================================== -->
+    <section class="hero" id="top">
+        <div class="hero-content">
+            <h1 class="hero-kanji fade-in">甲子園</h1>
+            <p class="hero-subtitle fade-in fade-in-delay-1">Yakitori Bar</p>
+            <p class="hero-location fade-in fade-in-delay-2">Lebuh Noordin · Georgetown</p>
+        </div>
+        <div class="scroll-indicator fade-in fade-in-delay-4">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         SECTION 2: THE DISCOVERY (Staircase)
+    ======================================== -->
+    <section class="discovery" id="story">
+        <div class="discovery-grid">
+            <div class="discovery-text fade-in">
+                <p>Hidden in plain sight on Noordin Street.<br><br><span>Climb the stairs.</span><br>Find Japan.</p>
+            </div>
+            <div class="discovery-image fade-in">
+                <img src="images/koshien-1.jpg" alt="Koshien Yakitori Bar interior atmosphere" loading="lazy">
+                <span class="discovery-image-caption">階段を上がって</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         SECTION 3: THE GRILL (Experience)
+    ======================================== -->
+    <section class="grill" id="experience">
+        <div class="grill-image">
+            <img src="images/koshien-2.jpg" alt="Chef grilling yakitori skewers over charcoal at Koshien" loading="lazy">
+        </div>
+        <div class="grill-overlay"></div>
+        <div class="grill-content fade-in">
+            <p class="grill-text"><span>Charcoal from Japan.</span><br>20+ varieties of skewers.<br>Grilled before your eyes.</p>
+        </div>
+    </section>
+
+    <!-- ========================================
+         SECTION 4: THE MENU (Paper Menu)
+    ======================================== -->
+    <section class="menu" id="menu">
+        <div class="menu-container">
+            <div class="menu-header fade-in">
+                <h2 class="menu-header-kanji">品書</h2>
+                <p class="menu-header-english">Menu</p>
+            </div>
+
+            <!-- Yakitori -->
+            <div class="menu-section fade-in">
+                <div class="menu-section-header">
+                    <span class="menu-section-kanji">串焼き</span>
+                    <span class="menu-section-english">Yakitori</span>
+                </div>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <span class="menu-item-name">Negima<span class="menu-item-desc">chicken & leek</span></span>
+                        <span class="menu-item-dots"></span>
+                        <span class="menu-item-price">RM 8</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Tsukune<span class="menu-item-desc">chicken meatball</span></span>
+                        <span class="menu-item-dots"></span>
+                        <span class="menu-item-price">RM 8</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Tebasaki<span class="menu-item-desc">chicken wing</span></span>
+                        <span class="menu-item-dots"></span>
+                        <span class="menu-item-price">RM 10</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Butabara<span class="menu-item-desc">pork belly</span></span>
+                        <span class="menu-item-dots"></span>
+                        <span class="menu-item-price">RM 10</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Wagyu</span>
+                        <span class="menu-item-dots"></span>
+                        <span class="menu-item-price">RM 18</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Ebi<span class="menu-item-desc">prawn</span></span>
+                        <span class="menu-item-dots"></span>
+                        <span class="menu-item-price">RM 12</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Hotate<span class="menu-item-desc">scallop</span></span>
+                        <span class="menu-item-dots"></span>
+                        <span class="menu-item-price">RM 15</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rare Finds -->
+            <div class="menu-section fade-in">
+                <div class="menu-section-header">
+                    <span class="menu-section-kanji">珍味</span>
+                    <span class="menu-section-english">Rare Finds</span>
+                </div>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <span class="menu-item-name">Tatami Iwashi<span class="menu-item-desc">dried sardines</span></span>
+                        <span class="menu-item-dots"></span>
+                        <span class="menu-item-price">RM 15</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Eihire<span class="menu-item-desc">stingray fin</span></span>
+                        <span class="menu-item-dots"></span>
+                        <span class="menu-item-price">RM 18</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Noodles -->
+            <div class="menu-section fade-in">
+                <div class="menu-section-header">
+                    <span class="menu-section-kanji">麺類</span>
+                    <span class="menu-section-english">Noodles</span>
+                </div>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <span class="menu-item-name">Kake Udon</span>
+                        <span class="menu-item-dots"></span>
+                        <span class="menu-item-price">RM 15</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Miso Udon</span>
+                        <span class="menu-item-dots"></span>
+                        <span class="menu-item-price">RM 18</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Curry Udon</span>
+                        <span class="menu-item-dots"></span>
+                        <span class="menu-item-price">RM 18</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">A5 Wagyu Ramen<span class="menu-item-desc">signature</span></span>
+                        <span class="menu-item-dots"></span>
+                        <span class="menu-item-price">RM 38</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rice -->
+            <div class="menu-section fade-in">
+                <div class="menu-section-header">
+                    <span class="menu-section-kanji">丼</span>
+                    <span class="menu-section-english">Rice Bowls</span>
+                </div>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <span class="menu-item-name">Tokyo Style Buta Don<span class="menu-item-desc">signature</span></span>
+                        <span class="menu-item-dots"></span>
+                        <span class="menu-item-price">RM 25</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Drinks -->
+            <div class="menu-section fade-in">
+                <div class="menu-section-header">
+                    <span class="menu-section-kanji">酒</span>
+                    <span class="menu-section-english">Drinks</span>
+                </div>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <span class="menu-item-name">Kirin Ichiban<span class="menu-item-desc">draft, frosted mug</span></span>
+                        <span class="menu-item-dots"></span>
+                        <span class="menu-item-price">RM 18</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">House Sake<span class="menu-item-desc">hot or cold</span></span>
+                        <span class="menu-item-dots"></span>
+                        <span class="menu-item-price">RM 25</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-item-name">Whisky Highball</span>
+                        <span class="menu-item-dots"></span>
+                        <span class="menu-item-price">RM 22</span>
+                    </div>
+                </div>
+            </div>
+
+            <p class="menu-note fade-in">Prices may vary. Full menu available in-house.</p>
+        </div>
+    </section>
+
+    <!-- ========================================
+         SECTION 5: ATMOSPHERE GALLERY
+    ======================================== -->
+    <section class="gallery" id="gallery">
+        <div class="gallery-header fade-in">
+            <h2 class="gallery-header-kanji">雰囲気</h2>
+            <p class="gallery-header-english">Atmosphere</p>
+        </div>
+
+        <div class="gallery-stack">
+            <div class="gallery-item full fade-in">
+                <img src="images/koshien-3.jpg" alt="Koshien Yakitori Bar warm interior atmosphere" loading="lazy">
+            </div>
+
+            <div class="gallery-item offset-left fade-in">
+                <img src="images/koshien-4.jpg" alt="Koshien Yakitori food and drinks" loading="lazy">
+            </div>
+
+            <div class="gallery-item offset-right fade-in">
+                <img src="images/koshien-5.jpg" alt="Yakitori skewers at Koshien" loading="lazy">
+            </div>
+
+            <div class="gallery-item full fade-in">
+                <img src="images/koshien-6.jpg" alt="Koshien Yakitori Bar ambiance" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         SECTION 6: VISIT (The Practical)
+    ======================================== -->
+    <section class="visit" id="visit">
+        <div class="visit-container">
+            <div class="visit-info">
+                <h2 class="visit-header fade-in">Find Us</h2>
+
+                <div class="visit-address fade-in">
+                    <a href="https://maps.app.goo.gl/b9hfhJUpEqYySPLB7" target="_blank" rel="noopener">
+                        70-1, Lebuh Noordin<br>
+                        10300 George Town<br>
+                        Penang
+                    </a>
+                </div>
+
+                <div class="visit-hours fade-in">
+                    <p>5pm – 12am</p>
+                    <p class="closed">Closed Mondays</p>
+                </div>
+
+                <div class="visit-phone fade-in">
+                    <a href="tel:+60108234672">010-823 4672</a>
+                </div>
+
+                <div class="visit-note fade-in">
+                    <p><span>No reservations.</span><br>Walk in. Try your luck.</p>
+                </div>
+            </div>
+
+            <div class="visit-map fade-in">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d993.1!2d100.3310332!3d5.4117083!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x304ac38b00e7cec9%3A0x11e58db7e2684af7!2sKoshien%20Yakitori%20Japanese%20Bar%20%26%20Restaurant%20(Georgetown%EF%BC%89!5e0!3m2!1sen!2smy!4v1706900000000!5m2!1sen!2smy"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="Koshien Yakitori Bar location map">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         FOOTER (The Exit)
+    ======================================== -->
+    <footer class="footer">
+        <div class="footer-kanji fade-in">甲子園</div>
+        <p class="footer-instagram fade-in">
+            <a href="https://www.instagram.com/koshien_yakitori" target="_blank" rel="noopener">@koshien_yakitori</a>
+        </p>
+        <p class="footer-address fade-in">Lebuh Noordin · Georgetown</p>
+        <p class="footer-copyright">&copy; 2026 Koshien Yakitori Bar</p>
+    </footer>
+
+    <!-- JavaScript for scroll animations -->
+    <script>
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Trigger hero animations on load
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.hero .fade-in').forEach(el => {
+                el.classList.add('visible');
+            });
+        });
+    </script>
+</body>
+</html>
